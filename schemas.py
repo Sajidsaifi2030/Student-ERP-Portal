@@ -1,20 +1,12 @@
 from pydantic import BaseModel
 
-class StudentCreate(BaseModel):
-    student_id:str
-    name:str
-    email:str
-    password:str
-    course:str
-    semester:str
+class StudentLogin(BaseModel):
+    student_id: str
+    password: str
 
-class StudentResponse(BaseModel):
-    id:int
-    student_id:str
-    name:str
-    email:str
-    course:str
-    semester:str
-
-    class Config:
-        from_attributes = True
+class StudentPublicInfo(BaseModel):
+    student_id: str
+    full_name: str
+    course: str
+    semester: str
+    email: str

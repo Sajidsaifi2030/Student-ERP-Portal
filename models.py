@@ -1,14 +1,9 @@
-from sqlalchemy import Column, Integer, String
-from database import Base
+from dataclasses import dataclass
 
-class Student(Base):
-    __tablename__="students"
-
-    id=Column(Integer, primary_key=True, index=True)
-    student_id=Column(String, unique=True, index=True)
-    name=Column(String)
-    email=Column(String, unique=True, index=True)
-    password=Column(String)
-    password=Column(String)
-    course=Column(String)
-    semester=Column(String)
+@dataclass
+class Student:
+    student_id: int
+    full_name: str
+    course: str
+    semester: str
+    email: str
